@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "Mercado Libre ETL - Mock local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Datos sintéticos. No utiliza OAuth real."
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search - pagina 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/sites/MLA/search?q=Samsung%20Galaxy%20S25&condition=new&category=MLA1055&limit=50&offset=0"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });",
+              "pm.test(\"Cantidad de registros\", function () { pm.expect(pm.response.json().results.length).to.eql(50); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search - pagina 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/sites/MLA/search?q=Samsung%20Galaxy%20S25&condition=new&category=MLA1055&limit=50&offset=50"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });",
+              "pm.test(\"Cantidad de registros\", function () { pm.expect(pm.response.json().results.length).to.eql(50); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search - pagina 3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/sites/MLA/search?q=Samsung%20Galaxy%20S25&condition=new&category=MLA1055&limit=50&offset=100"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });",
+              "pm.test(\"Cantidad de registros\", function () { pm.expect(pm.response.json().results.length).to.eql(25); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Detalle de item",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/items/MLA-MOCK-0002"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monedas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/currencies"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conversion ARS USD",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/currency_conversions/search?from=ARS&to=USD"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error 400",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/sites/MLA/search?limit=51"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/items/missing"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Fuente sintética\", function () { pm.expect(pm.response.headers.get(\"X-Data-Source\")).to.eql(\"mock-synthetic\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+    "source": "mock",
+    "api_base_url": "http://127.0.0.1:5000",
+    "search_endpoint": "/sites/MLA/search",
+    "items_endpoint": "/items",
+    "currencies_endpoint": "/currencies",
+    "conversion_endpoint": "/currency_conversions/search",
+    "search_query": "Samsung Galaxy S25",
+    "category_id": "MLA1055",
+    "condition": "new",
+    "page_size": 50,
+    "max_records": 500,
+    "target_currency": "USD",
+    "timeout": 30
+}
