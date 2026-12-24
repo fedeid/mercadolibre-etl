@@ -357,6 +357,17 @@ ORDER BY cantidad_publicaciones DESC, logistic_type;
 
 [Ver dashboard interactivo en Google Data Studio](https://datastudio.google.com/reporting/d5c4befe-d3fc-4881-9856-96579d0cdb52)
 
+### Vista del dashboard
+
+#### Resumen general de publicaciones y vendedores
+
+![Dashboard - Resumen general](docs/dashboard_resumen.png)
+
+#### Análisis logístico y opciones de entrega
+
+![Dashboard - Análisis logístico](docs/dashboard_logistica.png)
+
+
 El informe incluye siete indicadores, gráficos de ventas, garantías y logística, tabla comparativa de vendedores y filtros de vendedor, garantía, tipo logístico y moneda original.
 
 Para reproducir la fuente, exportar el siguiente resultado desde PostgreSQL en formato CSV con encabezados, coma como delimitador, UTF-8 y valores nulos vacíos:
